@@ -1,0 +1,3 @@
+# deploy/build.Dockerfile builds the released binaries with this release too.
+[toolchain]
+channel = "1.101.0"

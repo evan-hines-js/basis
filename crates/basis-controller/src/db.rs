@@ -1691,7 +1691,7 @@ impl Db {
         }
         let placeholders = vec!["?"; vm_ids.len()].join(",");
         let sql = format!("SELECT * FROM vm_gpus WHERE vm_id IN ({placeholders})");
-        let mut q = sqlx::query_as::<_, GpuAssignment>(&sql);
+        let mut q = sqlx::query_as::<_, GpuAssignment>(sqlx::AssertSqlSafe(sql));
         for id in vm_ids {
             q = q.bind(id);
         }

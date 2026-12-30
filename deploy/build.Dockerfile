@@ -4,10 +4,11 @@
 # bootstrap.sh. Without it, every bootstrap run re-executes `apt-get install`
 # inside a fresh `--rm` container, which dominates wall time.
 #
-# Pin rust to an exact patch version. `rust:1` and `rust:1-bookworm` are
-# moving tags — when they shift to a new rustc, every cached cargo
-# fingerprint becomes stale.
-FROM rust:1.88.0-bookworm
+# RUST is the exact release rust-toolchain.toml pins (bootstrap.sh passes it).
+# `rust:1` and `rust:1-bookworm` are moving tags — when they shift to a new
+# rustc, every cached cargo fingerprint becomes stale.
+ARG RUST
+FROM rust:${RUST}-bookworm
 
 RUN apt-get update -qq \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \

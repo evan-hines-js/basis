@@ -16,7 +16,7 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 ANSIBLE_DIR="$REPO_ROOT/deploy/ansible"
 BUILD_TARGET="x86_64-unknown-linux-gnu"
 # Local image baked from deploy/build.Dockerfile. We `docker build` it
-# every run; if the Dockerfile is unchanged, all layers hit the cache and
+# every run; if it and the Rust release are unchanged, all layers hit the cache and
 # the build is essentially free. The bake gives us a stable rustc + apt
 # deps without re-running apt-get on every cargo invocation.
 BUILD_IMAGE="basis-build:local"
@@ -44,9 +44,10 @@ docker info >/dev/null 2>&1 || die "docker daemon not running"
 say "Installing Ansible collections"
 ansible-galaxy collection install -r "$ANSIBLE_DIR/requirements.yml" >/dev/null
 
-say "Building cross-compile image (cached unless build.Dockerfile changed)"
+say "Building cross-compile image (cached unless build.Dockerfile or the Rust release changed)"
 docker build \
   --platform linux/amd64 \
+  --build-arg "RUST=$(sed -n 's/^channel = "\(.*\)"$/\1/p' "$REPO_ROOT/rust-toolchain.toml")" \
   -t "$BUILD_IMAGE" \
   -f "$BUILD_DOCKERFILE" \
   "$SCRIPT_DIR"
