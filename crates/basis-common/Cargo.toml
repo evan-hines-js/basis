@@ -2,6 +2,7 @@
 name = "basis-common"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 description = "Shared utilities for Basis: TLS config, time helpers, shared types"
 
 [dependencies]

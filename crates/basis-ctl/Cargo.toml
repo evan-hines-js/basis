@@ -2,6 +2,7 @@
 name = "basis-ctl"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 description = "CLI for talking to a Basis controller — the same gRPC surface basis-capi-provider uses, for tests and bring-up"
 
 [dependencies]

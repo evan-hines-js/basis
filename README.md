@@ -142,3 +142,7 @@ truth — Namespace, CRDs, RBAC, Deployment in one file. A snapshot test
 (`tests/components_snapshot.rs` in `basis-capi-provider`) fails in CI
 if the committed file drifts from the live CRD types, so forgetting to
 run the script is caught at `cargo test`.
+
+## License
+
+GNU Affero General Public License v3.0 only (`AGPL-3.0-only`). See [LICENSE](LICENSE).

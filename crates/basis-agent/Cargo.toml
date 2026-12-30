@@ -2,6 +2,7 @@
 name = "basis-agent"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 description = "Basis hypervisor agent — VM process management, disk images, networking, GPU passthrough"
 
 [dependencies]
