@@ -9,7 +9,7 @@
 #
 # Or via scripts/build-capi-provider.sh (which also handles version tagging).
 
-FROM rust:1-slim-bookworm AS builder
+FROM rust:1-slim-trixie AS builder
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     pkg-config \
@@ -24,7 +24,7 @@ RUN --mount=type=cache,target=/build/target \
     cargo build --release -p basis-capi-provider && \
     cp target/release/basis-capi-provider /usr/local/bin/basis-capi-provider
 
-FROM gcr.io/distroless/cc-debian12:nonroot
+FROM gcr.io/distroless/cc-debian13:nonroot
 
 COPY --from=builder /usr/local/bin/basis-capi-provider /usr/local/bin/basis-capi-provider
 
