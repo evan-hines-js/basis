@@ -1,0 +1,23 @@
+# Once a day, one tested and reviewed pull request that brings every dependency
+# up to date: https://github.com/evan-hines-js/rust-pipeline#daily-dependency-updates
+# It runs on Brokkr. Where WATCH_POOL is not set, as on GitHub, it does nothing.
+name: Update watch
+on:
+  schedule:
+    - cron: "12 6 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  update:
+    if: vars.WATCH_POOL != ''
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+      pull-requests: write
+    uses: evan-hines-js/rust-pipeline/.github/workflows/update-watch.yml@efb65a49988e3bf8eac8a4cf92ec2cc0fb1ccdf1
+    secrets:
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      WATCH_READ_TOKEN: ${{ secrets.WATCH_READ_TOKEN }}
+      WATCH_WRITE_TOKEN: ${{ secrets.WATCH_WRITE_TOKEN }}
