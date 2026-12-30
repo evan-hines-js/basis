@@ -4,14 +4,13 @@
 //! are written to disk.
 
 use rcgen::{
-    Certificate, CertificateParams, DistinguishedName, DnType, KeyPair, KeyUsagePurpose, SanType,
+    CertificateParams, DistinguishedName, DnType, Issuer, KeyPair, KeyUsagePurpose, SanType,
 };
 use tonic::transport::{Certificate as TonicCert, Identity, ServerTlsConfig};
 
 pub struct TestPki {
     ca_pem: String,
-    ca_cert: Certificate,
-    ca_key: KeyPair,
+    ca_issuer: Issuer<'static, KeyPair>,
     server_cert_pem: String,
     server_key_pem: String,
 }
@@ -29,19 +28,19 @@ impl TestPki {
         ];
         let ca_cert = ca_params.self_signed(&ca_key).unwrap();
         let ca_pem = ca_cert.pem();
+        let ca_issuer = Issuer::new(ca_params, ca_key);
 
         let server_key = KeyPair::generate().unwrap();
         let mut server_params = CertificateParams::new(vec![server_san.to_string()]).unwrap();
         server_params.distinguished_name = dn(server_san);
         server_params.subject_alt_names = vec![SanType::DnsName(server_san.try_into().unwrap())];
         let server_cert = server_params
-            .signed_by(&server_key, &ca_cert, &ca_key)
+            .signed_by(&server_key, &ca_issuer)
             .unwrap();
 
         Self {
             ca_pem,
-            ca_cert,
-            ca_key,
+            ca_issuer,
             server_cert_pem: server_cert.pem(),
             server_key_pem: server_key.serialize_pem(),
         }
@@ -66,7 +65,7 @@ impl TestPki {
         let key = KeyPair::generate().unwrap();
         let mut params = CertificateParams::new(Vec::<String>::new()).unwrap();
         params.distinguished_name = dn(cn);
-        let cert = params.signed_by(&key, &self.ca_cert, &self.ca_key).unwrap();
+        let cert = params.signed_by(&key, &self.ca_issuer).unwrap();
         (cert.pem(), key.serialize_pem())
     }
 }
