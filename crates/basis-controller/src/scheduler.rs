@@ -482,10 +482,10 @@ impl Available {
 ///   (Ceph CRUSH, Longhorn replica scheduler, …); basis only nudges
 ///   placement away from obvious co-location when there's free choice.
 /// - `gpu_score`: higher = better topology fit (NVLink affinity).
-/// - `prefers_score`: per-Machine soft preference against host
-///   labels.
 /// - `negative_cluster_mates`: generic same-cluster spread, applies
 ///   to every VM.
+/// - `prefers_score`: per-Machine soft preference against host
+///   labels.
 /// - `negative_rank`: per-host operator preference.
 /// - `negative_remaining_after`: tie-of-last-resort, smallest
 ///   remaining wins (best-fit bin-pack).
@@ -496,8 +496,8 @@ impl Available {
 struct CandidateScore {
     negative_cluster_replicated_mates: i64,
     gpu_score: i32,
-    prefers_score: u32,
     negative_cluster_mates: i64,
+    prefers_score: u32,
     negative_rank: i64,
     negative_remaining_after: i64,
 }
