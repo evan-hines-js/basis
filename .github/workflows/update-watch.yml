@@ -16,7 +16,7 @@ jobs:
       contents: read
       security-events: write
       pull-requests: write
-    uses: evan-hines-js/rust-pipeline/.github/workflows/update-watch.yml@3c67d9e25b05afcb252a949baef3c80675f08e6c
+    uses: evan-hines-js/rust-pipeline/.github/workflows/update-watch.yml@bbbda0959861032080e4b5cd0d5249b1eba4ab2e
     with:
       generated: '{"run": "scripts/generate-capi-components.sh", "writes": ["deploy/capi/infrastructure-components.yaml"]}'
     secrets:
